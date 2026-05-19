@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>They Knew Before You Did — Dhruv Dobariya</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Source+Sans+3:wght@300;400;500;600&family=Source+Serif+4:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --navy: #0A1931; --navy-mid: #0f2444; --navy-light: #162e54;
+  --gold: #C9A84C; --gold-light: #E2C97E; --gold-dim: #9B7D35;
+  --cream: #F5F0E8; --text-main: #E8E4DC; --text-muted: #9BA8B5; --text-dim: #6B7A89;
+  --border: rgba(201,168,76,0.2); --border-subtle: rgba(255,255,255,0.06);
+}
+html { scroll-behavior: smooth; }
+body { font-family: 'Source Sans 3', sans-serif; background: var(--navy); color: var(--text-main); overflow-x: hidden; }
+nav {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(10,25,49,0.97); border-bottom: 1px solid var(--border);
+  padding: 0 2rem; display: flex; align-items: center; justify-content: space-between;
+  height: 56px; backdrop-filter: blur(12px);
+}
+.nav-brand { font-family: 'Playfair Display', serif; font-size: 13px; color: var(--gold); letter-spacing: 0.08em; text-transform: uppercase; }
+.nav-links { display: flex; gap: 0; flex-wrap: wrap; }
+.nav-links a {
+  font-size: 12px; font-weight: 500; color: var(--text-muted); text-decoration: none;
+  padding: 0 14px; height: 56px; display: flex; align-items: center; letter-spacing: 0.04em;
+  border-bottom: 2px solid transparent; transition: color 0.2s, border-color 0.2s;
+}
+.nav-links a:hover { color: var(--gold); border-bottom-color: var(--gold); }
+section { padding: 80px 0; border-bottom: 1px solid var(--border-subtle); }
+.container { max-width: 900px; margin: 0 auto; padding: 0 2rem; }
+.hero {
+  min-height: 100vh; display: flex; flex-direction: column;
+  justify-content: center; align-items: center; text-align: center;
+  padding: 100px 2rem 80px; position: relative; overflow: hidden;
+}
+.hero::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 50% 60%, rgba(201,168,76,0.06) 0%, transparent 65%);
+  pointer-events: none;
+}
+.hero-eyebrow {
+  font-size: 11px; font-weight: 600; letter-spacing: 0.2em;
+  color: var(--gold); text-transform: uppercase; margin-bottom: 28px;
+  display: flex; align-items: center; gap: 12px;
+}
+.hero-eyebrow::before, .hero-eyebrow::after { content: ''; width: 40px; height: 1px; background: var(--gold-dim); }
+h1 {
+  font-family: 'Playfair Display', serif; font-size: clamp(28px, 5vw, 52px);
+  font-weight: 600; line-height: 1.15; color: var(--cream); margin-bottom: 24px; max-width: 800px;
+}
+.hero-subtitle {
+  font-family: 'Source Serif 4', serif; font-style: italic;
+  font-size: 18px; color: var(--text-muted); margin-bottom: 40px; max-width: 580px; line-height: 1.6;
+}
+.hero-meta { display: flex; flex-direction: column; align-items: center; gap: 8px; margin-bottom: 48px; }
+.hero-meta-author { font-size: 16px; font-weight: 500; color: var(--cream); }
+.hero-meta-affil { font-size: 13px; color: var(--text-dim); letter-spacing: 0.03em; }
+.gold-line { width: 60px; height: 1px; background: var(--gold); margin: 0 auto 48px; }
+.hero-stats { display: flex; gap: 48px; justify-content: center; flex-wrap: wrap; }
+.hero-stat { text-align: center; }
+.hero-stat-num { font-family: 'Playfair Display', serif; font-size: 32px; color: var(--gold); font-weight: 600; }
+.hero-stat-label { font-size: 11px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.1em; margin-top: 4px; }
+.section-label { font-size: 10px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold-dim); margin-bottom: 12px; }
+h2 { font-family: 'Playfair Display', serif; font-size: clamp(22px, 3.5vw, 32px); font-weight: 500; color: var(--cream); margin-bottom: 24px; line-height: 1.25; }
+h3 { font-family: 'Source Sans 3', sans-serif; font-size: 16px; font-weight: 600; color: var(--cream); margin-bottom: 10px; }
+p { font-size: 15px; line-height: 1.75; color: var(--text-muted); margin-bottom: 16px; }
+p:last-child { margin-bottom: 0; }
+.divider { width: 48px; height: 2px; background: var(--gold); margin-bottom: 32px; }
+.card { background: rgba(255,255,255,0.03); border: 1px solid var(--border-subtle); border-radius: 4px; padding: 28px 32px; margin-bottom: 16px; transition: border-color 0.2s, background 0.2s; }
+.card:hover { border-color: var(--border); background: rgba(255,255,255,0.04); }
+.card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 32px; }
+.highlight-box { border-left: 3px solid var(--gold); padding: 20px 24px; background: rgba(201,168,76,0.05); margin: 24px 0; border-radius: 0 4px 4px 0; }
+.highlight-box p { margin: 0; font-size: 15px; line-height: 1.7; }
+blockquote { font-family: 'Source Serif 4', serif; font-style: italic; font-size: 17px; color: var(--cream); border-left: 2px solid var(--gold); padding: 16px 24px; margin: 24px 0; background: rgba(201,168,76,0.04); }
+blockquote cite { display: block; margin-top: 12px; font-style: normal; font-size: 12px; color: var(--text-dim); letter-spacing: 0.05em; }
+.chart-wrap { margin: 32px 0; }
+.chart-title { font-size: 11px; font-weight: 600; color: var(--text-muted); margin-bottom: 6px; letter-spacing: 0.03em; text-transform: uppercase; }
+.chart-note { font-size: 12px; color: var(--text-dim); margin-top: 12px; line-height: 1.6; font-style: italic; }
+.timeline { position: relative; padding-left: 32px; margin-top: 32px; }
+.timeline::before { content: ''; position: absolute; left: 8px; top: 0; bottom: 0; width: 1px; background: var(--border); }
+.timeline-item { position: relative; margin-bottom: 32px; }
+.timeline-item::before { content: ''; position: absolute; left: -28px; top: 6px; width: 8px; height: 8px; border-radius: 50%; background: var(--gold); }
+.timeline-year { font-size: 11px; font-weight: 600; color: var(--gold); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 6px; }
+.finding-row { display: flex; align-items: flex-start; gap: 20px; padding: 20px 0; border-bottom: 1px solid var(--border-subtle); }
+.finding-row:last-child { border-bottom: none; }
+.finding-num { font-family: 'Playfair Display', serif; font-size: 28px; color: var(--gold); font-weight: 600; min-width: 80px; }
+.source-table { width: 100%; border-collapse: collapse; margin-top: 24px; font-size: 13px; }
+.source-table th { text-align: left; padding: 10px 14px; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-dim); border-bottom: 1px solid var(--border); font-weight: 600; }
+.source-table td { padding: 12px 14px; border-bottom: 1px solid var(--border-subtle); color: var(--text-muted); vertical-align: top; line-height: 1.5; }
+.source-table tr:hover td { background: rgba(255,255,255,0.02); }
+.source-table td:first-child { color: var(--cream); font-weight: 500; }
+.badge { display: inline-block; padding: 3px 10px; border-radius: 2px; font-size: 11px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; }
+.badge-gold { background: rgba(201,168,76,0.15); color: var(--gold); border: 1px solid rgba(201,168,76,0.3); }
+.badge-danger { background: rgba(200,60,60,0.15); color: #E07070; border: 1px solid rgba(200,60,60,0.25); }
+.badge-ok { background: rgba(60,160,100,0.12); color: #70C090; border: 1px solid rgba(60,160,100,0.25); }
+.ref-list { list-style: none; }
+.ref-list li { font-size: 13px; line-height: 1.7; color: var(--text-dim); padding: 10px 0; border-bottom: 1px solid var(--border-subtle); }
+.ref-list li:last-child { border-bottom: none; }
+.ref-list a { color: var(--gold-dim); text-decoration: none; }
+.ref-list a:hover { color: var(--gold); }
+.rec-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-top: 28px; }
+.rec-card { padding: 24px; border: 1px solid var(--border); background: rgba(201,168,76,0.03); border-radius: 4px; }
+.rec-card h4 { font-size: 13px; font-weight: 600; color: var(--gold); margin-bottom: 10px; letter-spacing: 0.04em; text-transform: uppercase; }
+.rec-card p { font-size: 13px; line-height: 1.65; margin: 0; }
+footer { padding: 40px 2rem; text-align: center; border-top: 1px solid var(--border); }
+footer p { font-size: 12px; color: var(--text-dim); }
+.scroll-reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.5s ease, transform 0.5s ease; }
+.scroll-reveal.visible { opacity: 1; transform: none; }
+@media (max-width: 600px) {
+  .nav-links { display: none; }
+  .hero-stats { gap: 24px; }
+  .hero-stat-num { font-size: 24px; }
+  .finding-row { flex-direction: column; gap: 8px; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-brand">Research &bull; IR 2026</div>
+  <div class="nav-links">
+    <a href="#abstract">Abstract</a>
+    <a href="#background">Background</a>
+    <a href="#data">Data</a>
+    <a href="#findings">Findings</a>
+    <a href="#analysis">Analysis</a>
+    <a href="#conclusion">Conclusion</a>
+    <a href="#references">References</a>
+  </div>
+</nav>
+
+<section class="hero" id="hero">
+  <div class="hero-eyebrow">Independent Research &bull; River Hill High School &bull; 2026</div>
+  <h1>They Knew Before You Did</h1>
+  <p class="hero-subtitle">Addressing ethics and economic trust in the face of political insider trading</p>
+  <div class="gold-line"></div>
+  <div class="hero-meta">
+    <div class="hero-meta-author">Dhruv Dobariya</div>
+    <div class="hero-meta-affil">River Hill High School &bull; Advisor: Prof. Kent Kauffman &bull; Ms. Janine Sharbaugh</div>
+    <div class="hero-meta-affil" style="margin-top:4px;">April 23, 2026</div>
+  </div>
+  <div class="hero-stats">
+    <div class="hero-stat"><div class="hero-stat-num">4</div><div class="hero-stat-label">Decades of data</div></div>
+    <div class="hero-stat"><div class="hero-stat-num">42,324</div><div class="hero-stat-label">Transactions analyzed</div></div>
+    <div class="hero-stat"><div class="hero-stat-num">5</div><div class="hero-stat-label">Academic studies</div></div>
+    <div class="hero-stat"><div class="hero-stat-num">85 bps</div><div class="hero-stat-label">Peak monthly alpha</div></div>
+  </div>
+</section>
+
+<section id="abstract">
+<div class="container scroll-reveal">
+  <div class="section-label">01 &mdash; Abstract</div>
+  <h2>Overview</h2>
+  <div class="divider"></div>
+  <p>In April 2012, the United States Legislature passed the Stop Trading On Congressional Knowledge (STOCK) Act. Many congressional figures have been circumventing the prohibitions implemented by the STOCK Act, promoting unethical behavior for financial profit.</p>
+  <p>The purpose of this research is to acknowledge the implications of political insider trading and reform opportunities to regain confidence in both the government and its financial markets. A meta-analysis spanning four decades of data was conducted to analyze trading statistics of abnormal returns that may have originated from unethical usage of privileged information.</p>
+  <div class="highlight-box">
+    <p>The results reveal that political figures tend to rely upon privileged information obtained from their position in Congress to profit from trading. Furthermore, the data supports the idea that introducing transparency measures could decrease insider trading. By systematically examining STOCK Act enforcement across multiple Congresses, this research aids legislators in strengthening legislative accountability.</p>
+  </div>
+  <div class="card-grid">
+    <div class="card">
+      <div class="section-label">Research Question</div>
+      <h3>Central Inquiry</h3>
+      <p>Given the implications of political insider trading's influence on consumer confidence in financial markets, how can the broader relationship between ethics and economic trust be addressed?</p>
+    </div>
+    <div class="card">
+      <div class="section-label">Hypothesis</div>
+      <h3>Core Claim</h3>
+      <p>Stronger enforcement and stricter mandates within the 2012 STOCK Act, alongside increased transparency through a centralized disclosure system, will improve the relationship between ethics and economic trust in financial markets.</p>
+    </div>
+    <div class="card">
+      <div class="section-label">Method</div>
+      <h3>Meta-Analysis</h3>
+      <p>A systematic meta-analysis drawing from five peer-reviewed studies spanning 1985&ndash;2020, covering trades from the 99th through 114th Congresses using multiple benchmark models.</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="background">
+<div class="container scroll-reveal">
+  <div class="section-label">02 &mdash; Background &amp; Context</div>
+  <h2>The Problem of Political Insider Trading</h2>
+  <div class="divider"></div>
+  <p>Political insider trading is the practice of legislators or political figures using nonpublic information from their position to profit within financial markets. Unlike ordinary investors, congressional figures have access to certain legislative, regulatory, and crisis information that would typically fluctuate a stock price.</p>
+  <blockquote>
+    "When members of Congress influence legislation, regulation, or the government they can dramatically move the markets. Once they trade stocks while holding this power, it becomes hard to differentiate from public service and personal gain."
+    <cite>&mdash; Dobariya (2026), drawing on Kauffman (2022)</cite>
+  </blockquote>
+  <p>Congressional power creates information asymmetry that undermines public trust. When the public is aware of congressional stock trading, consumer confidence tends to fall&mdash;regardless of the legality or profitability of the trades. This decline in consumer confidence is correlated with lower willingness to comply with laws and follow democratic governance.</p>
+
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-year">1930s &ndash; 2000s</div>
+      <h3>Traditional insider trading laws developed</h3>
+      <p>Laws created to prevent market manipulation, specifically designed for the corporate world with fiduciary duties to shareholders&mdash;not elected officials. Congressional figures existed in a legal gray zone.</p>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-year">1995</div>
+      <h3>Boller media coverage</h3>
+      <p>Early media scrutiny causes a natural behavioral experiment: Senate trading fell approximately 35% in 1997&ndash;98 when senators feared public scrutiny, demonstrating transparency's deterrent effect.</p>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-year">2008 &ndash; 2011</div>
+      <h3>Public outrage &amp; the 60 Minutes moment</h3>
+      <p>Post-financial crisis, Peter Schweizer's book <em>Throw Them All Out</em> and the November 2011 60 Minutes "Insiders" broadcast highlighted suspicious trades by congressional figures. The STOCK Act bill went from 8 to 118 cosponsors in 17 days.</p>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-year">April 4, 2012</div>
+      <h3>STOCK Act signed into law</h3>
+      <p>The Stop Trading on Congressional Knowledge Act prohibits use of nonpublic information for stock trades and increases transparency through financial disclosure requirements&mdash;but with significant structural weaknesses.</p>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-year">2013</div>
+      <h3>STOCK Act weakened</h3>
+      <p>A quiet amendment removed the mandatory requirement for congressional staffers to disclose trades online, weakening a transparency mechanism that was empirically working.</p>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-year">January 2020</div>
+      <h3>COVID trading scandal</h3>
+      <p>Senators Burr, Feinstein, Inhofe, and Loeffler sold stock shortly after a Senate HELP Committee COVID briefing, triggering DOJ investigations and confirming that the appearance of insider trading alone undermines consumer confidence.</p>
+    </div>
+  </div>
+
+  <div style="margin-top:40px;">
+    <h3>Four Core Failures of the STOCK Act</h3>
+    <div class="card-grid" style="margin-top:20px;">
+      <div class="card">
+        <span class="badge badge-danger">Design Flaw</span>
+        <h3 style="margin-top:12px;">Delayed Disclosures</h3>
+        <p>Stock trades may be disclosed up to <strong style="color:var(--gold)">45 days</strong> after the transaction, allowing congressional members to benefit from informational advantages before any conflict of interest is identified.</p>
+      </div>
+      <div class="card">
+        <span class="badge badge-danger">Enforcement Flaw</span>
+        <h3 style="margin-top:12px;">Weak Penalties</h3>
+        <p>Most civil fines for disclosure violations are <strong style="color:var(--gold)">$200</strong>&mdash;negligible compared to potential trading gains. Democratic legislators returned +31% and Republicans +26% in 2024, outpacing the S&amp;P 500 at 24.9%.</p>
+      </div>
+      <div class="card">
+        <span class="badge badge-danger">Structural Flaw</span>
+        <h3 style="margin-top:12px;">Internal Enforcement</h3>
+        <p>A congressional ethics committee composed of fellow congressional figures enforces the Act. This creates a conflict of interest&mdash;one that incentivizes violations rather than deterring them.</p>
+      </div>
+      <div class="card">
+        <span class="badge badge-danger">Systemic Flaw</span>
+        <h3 style="margin-top:12px;">Political Intelligence Loophole</h3>
+        <p>The STOCK Act did not abolish the practice of feeding nonpublic political information to corporations. These flows are allowed as long as described as "consultation" or policy feedback.</p>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="data">
+<div class="container scroll-reveal">
+  <div class="section-label">03 &mdash; Methods &amp; Data</div>
+  <h2>Meta-Analysis: Five Studies, Four Decades</h2>
+  <div class="divider"></div>
+  <p>This study conducts a meta-analysis investigating the relationship between congressional stock trading and the causes of abnormal returns that may stem from unethical usage of privileged information. Five peer-reviewed studies were systematically selected for their connection to irregular congressional trading behavior and their timing relative to the STOCK Act.</p>
+
+  <table class="source-table">
+    <thead>
+      <tr>
+        <th>Study</th><th>Period</th><th>Sample</th><th>Key Models</th><th>Era</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Ziobrowski et al. (2004)</td><td>1993&ndash;1998</td><td>3,142 buy / 2,544 sell</td><td>Fama-French 3F, CAPM</td><td><span class="badge badge-danger">Pre-Act (Senate)</span></td></tr>
+      <tr><td>Ziobrowski et al. (2011)</td><td>1985&ndash;2001</td><td>8,120 buy / 8,294 sell</td><td>Fama-French 3F, CAPM</td><td><span class="badge badge-danger">Pre-Act (House)</span></td></tr>
+      <tr><td>Eggers &amp; Hainmueller (2014)</td><td>2004&ndash;2008</td><td>48,309 transactions</td><td>Carhart 4-Factor</td><td><span class="badge badge-gold">Transition Era</span></td></tr>
+      <tr><td>Kempf et al. (2018)</td><td>2004&ndash;2015</td><td>31,423 transactions</td><td>Fama-French 5F (primary)</td><td><span class="badge badge-gold">Bridging Era</span></td></tr>
+      <tr><td>Belmont et al. (2022)</td><td>2012&ndash;2020</td><td>42,324 transactions</td><td>5 benchmarks incl. DGTW, Carhart</td><td><span class="badge badge-ok">Post-Act</span></td></tr>
+    </tbody>
+  </table>
+
+  <div class="chart-wrap">
+    <div class="chart-title">Monthly Abnormal Returns (Alpha) by Era &mdash; Basis Points per Month</div>
+    <div style="position:relative;width:100%;height:280px;"><canvas id="chart1"></canvas></div>
+    <p class="chart-note">Pre-Act Senate (Ziobrowski et al., 2004), Pre-Act House (Ziobrowski et al., 2011), Pre-60 Minutes (Kempf et al., 2018), Post-60 Minutes (Kempf et al., 2018), and Post-STOCK Act (Belmont et al., 2022).</p>
+  </div>
+
+  <div class="chart-wrap">
+    <div class="chart-title">Annualized Returns &mdash; Congress vs. Comparator Groups</div>
+    <div style="position:relative;width:100%;height:300px;"><canvas id="chart2"></canvas></div>
+    <p class="chart-note">Pre-Act congressional performance was anomalous to any benchmark; post-Act figures are statistically indistinguishable from random selection across all five benchmarks (Belmont et al., 2022).</p>
+  </div>
+
+  <div class="chart-wrap">
+    <div class="chart-title">Senate Cumulative Abnormal Returns Around Buy &amp; Sell Events, 1993&ndash;1998</div>
+    <div style="position:relative;width:100%;height:300px;"><canvas id="chart3"></canvas></div>
+    <p class="chart-note">Data from Ziobrowski et al. (2004), covering 3,142 buy and 2,544 sell transactions across the 103rd to 105th Congresses. Buy portfolio CAR: +28.6% post-purchase. Sell portfolio CAR: +25.1% pre-sale. Hedged portfolio: 97 bps/month.</p>
+  </div>
+
+  <div class="chart-wrap">
+    <div class="chart-title">Pre vs. Post 60 Minutes Broadcast: Sell Portfolio Abnormal Returns (Annualized %)</div>
+    <div style="position:relative;width:100%;height:240px;"><canvas id="chart4"></canvas></div>
+    <p class="chart-note">Kempf et al. (2018). Breakpoint analysis confirmed behavioral change within 14 days of the November 13, 2011 broadcast. Senators were 14.26% more likely to sell stocks outside of session post-broadcast; same-state sell concentration dropped 20%.</p>
+  </div>
+</div>
+</section>
+
+<section id="findings">
+<div class="container scroll-reveal">
+  <div class="section-label">04 &mdash; Key Findings</div>
+  <h2>What the Data Reveals</h2>
+  <div class="divider"></div>
+
+  <div class="finding-row">
+    <div class="finding-num">85 bps</div>
+    <div><h3>Monthly alpha — Senate, pre-STOCK Act</h3><p>US Senators outperformed the market by 85 bps per month (~10.2% annually) in the pre-Act era, far exceeding corporate insiders (+50 bps) and average households (-12 bps). This pattern persisted for 17 years without legal restriction.</p></div>
+  </div>
+  <div class="finding-row">
+    <div class="finding-num">55 bps</div>
+    <div><h3>Monthly alpha — House, pre-STOCK Act</h3><p>House members outperformed the market by 55 bps per month (~6.6% annually). The gap between Senate and House is consistent with the Senate's greater institutional power and access to more sensitive information.</p></div>
+  </div>
+  <div class="finding-row">
+    <div class="finding-num">0</div>
+    <div><h3>Statistically significant abnormal returns post-STOCK Act</h3><p>Belmont et al. (2022) found zero statistically significant abnormal returns across 42,324 post-Act transactions from 2012&ndash;2020, using five different benchmark models. The 95th percentile of purchased stock returns was statistically indistinguishable from randomly chosen size-matched stocks.</p></div>
+  </div>
+  <div class="finding-row">
+    <div class="finding-num">+28.6%</div>
+    <div><h3>Cumulative abnormal return, 12 months post-purchase</h3><p>Senate buy portfolios showed CAR of +28.6% in the 12 months following purchase&mdash;a timing pattern inconsistent with random stock selection. Equally significant: CAR rose +25.1% in the 12 months <em>before</em> sale, confirming senators timed exits as well as entries.</p></div>
+  </div>
+  <div class="finding-row">
+    <div class="finding-num">5.4%</div>
+    <div><h3>Annualized sell portfolio abnormal return, pre-60 Minutes</h3><p>Kempf et al. (2018) found senators' sell portfolios earned 5.4% annualized abnormal returns pre-broadcast. Post-60 Minutes, this figure deteriorated by 10.7%&mdash;confirmed by breakpoint analysis within 14 days of the broadcast.</p></div>
+  </div>
+  <div class="finding-row">
+    <div class="finding-num">42&times;</div>
+    <div><h3>Portfolio overweight when all political connections overlap</h3><p>Eggers &amp; Hainmueller (2014): portfolio weight was 42 times higher when district, PAC contribution, and lobbying connections all overlapped. In-district investments beat the market by ~3% annually; +6.84% annual hedged alpha when combined with PAC contributions.</p></div>
+  </div>
+
+  <div class="highlight-box" style="margin-top:32px;">
+    <p><strong style="color:var(--gold);">The 2-to-8 week profitable window exceeds the 45-day disclosure lag.</strong> Kempf et al. (2018) found abnormal returns peak at 2&ndash;8 weeks post-transaction and disappear after 8 weeks. Senators could complete their entire informed trading cycle before any disclosure was legally required. Removing trades made 15&ndash;42 days before key bills exit committee eliminates all abnormal returns.</p>
+  </div>
+</div>
+</section>
+
+<section id="analysis">
+<div class="container scroll-reveal">
+  <div class="section-label">05 &mdash; Analysis &amp; Discussion</div>
+  <h2>Interpreting Four Decades of Evidence</h2>
+  <div class="divider"></div>
+
+  <h3>The Causal Relationship Between Disclosure and Behavior</h3>
+  <p>The meta-analysis supports a causal, not merely correlational, relationship between disclosure mechanisms and trading behavior. The pre-Act era (1985&ndash;2001) produced 55&ndash;85 bps of monthly abnormal returns with no enforcement or transparency mechanisms. The 60 Minutes broadcast produced a major behavioral change within two weeks. The STOCK Act's disclosure architecture produced zero abnormal returns across 42,324 transactions.</p>
+
+  <div class="card" style="margin: 24px 0;">
+    <h3>Limitations: The FDR Problem</h3>
+    <p>All five studies rely upon Financial Disclosure Reports (FDRs) as their primary data source. These reports are self-filed, unaudited, and use range-based reporting rather than specific dollar amounts. Kempf et al. (2018) admits 12.9% of transactions couldn't be matched to CRSP due to ambiguity in company names. The 7-band value disclosure system means all five sources carry measurement approximations.</p>
+    <p style="margin-top:12px;">This uniform limitation simultaneously strengthens the hypothesis: a centralized disclosure database would produce more accurate and statistically significant results compared to the current FDR-based system.</p>
+  </div>
+
+  <h3>Adaptation, Not Elimination</h3>
+  <p>The data reveals a concerning pattern: the Boller media coverage caused a 35% trading volume drop, showing that legislators responded to public scrutiny by avoiding detection rather than eliminating the actual conflict of interest. The 2013 amendment rolling back mandatory staffer disclosure creates an entirely unstudied enforcement blind spot.</p>
+
+  <h3>Legislative Resistance to Reform</h3>
+  <p>The Prohibit Insider Trading Act (H.R.1138, 2023) would have barred members and their spouses from purchasing, selling, or holding many types of financial instruments&mdash;but it stalled despite broad public support. A Congressional Research Service report notes that many recent bills requiring divestment or blind trusts have repeatedly stalled because they oppose substantial limitations on lawmakers' personal wealth management.</p>
+
+  <blockquote>
+    "Members of Congress undermine public trust in situations where they are allowed to trade on stocks. Divestment and blind trust would be the best options for avoiding being conflicted by those information advantages."
+    <cite>&mdash; Prof. Kent Kauffman, securities law expert, personal interview (2025)</cite>
+  </blockquote>
+
+  <h3>Counterclaim Considered</h3>
+  <p>Some scholars argue that existing regulations already cover members of Congress (Bainbridge, 2012) and that the assumption of profit from nonpublic information is supported by little evidence (Raines &amp; Leathers, 2015). They argue public perception causes more market harm than congressional trading itself.</p>
+  <div class="highlight-box">
+    <p>However, this does not account for the effect on the public. When consumer confidence declines and people lose trust, they hesitate to invest in the economy, hurting both their finances and the nation. The data from five independent studies across four decades is not merely perceptual&mdash;it is empirically documented across multiple benchmark models and chamber chambers.</p>
+  </div>
+</div>
+</section>
+
+<section id="conclusion">
+<div class="container scroll-reveal">
+  <div class="section-label">06 &mdash; Conclusion &amp; Recommendations</div>
+  <h2>A Pathway to Accountable Markets</h2>
+  <div class="divider"></div>
+  <p>Political insider trading undermines consumer confidence in both financial markets and the government. The 2012 STOCK Act is the pillar to solve political insider trading yet many of its issues remain unresolved: weak enforcement, delayed disclosures, and the usage of internal ethics committees.</p>
+  <p>The evidence is clear that ethics and economic trust in financial markets are outcomes of policy frameworks&mdash;they will improve depending on the enforcement and transparency mechanisms used.</p>
+
+  <div class="rec-grid">
+    <div class="rec-card">
+      <h4>Mandatory Divestment</h4>
+      <p>Prevent political decision-makers from having discretionary power over individual securities. Even if they receive nonpublic information, they cannot convert it into targeted profitable trades. Legislation should include specific divestment timeframes.</p>
+    </div>
+    <div class="rec-card">
+      <h4>Qualified Blind Trusts</h4>
+      <p>Require assets to be placed in blind trusts managed by an independent trustee. This eliminates the structural opportunity for self-dealing rather than relying on an official to act ethically in the face of a conflicted investment.</p>
+    </div>
+    <div class="rec-card">
+      <h4>Centralized Disclosure Database</h4>
+      <p>Force members, spouses, and dependent children to report trades within a few days in a single searchable online database, with fines significant enough to cost more than the potential profit from political insider trading.</p>
+    </div>
+    <div class="rec-card">
+      <h4>Independent Oversight</h4>
+      <p>Move enforcement outside Congress to an independent entity or the Department of Justice with subpoena power. Internal ethics committees create conflicts of interest that make meaningful deterrence structurally impossible.</p>
+    </div>
+  </div>
+
+  <div style="margin-top:48px; text-align:center; padding:40px 0; border-top:1px solid var(--border-subtle);">
+    <div style="font-family:'Playfair Display',serif; font-size:20px; color:var(--cream); line-height:1.6; max-width:640px; margin:0 auto;">
+      "Ending political insider trading is not only about passing laws, but also about trusting those elected to represent us, who write these laws and have the ability to act in the best interest of the people, not just themselves."
+    </div>
+    <div style="margin-top:16px; font-size:12px; color:var(--text-dim); letter-spacing:0.08em; text-transform:uppercase;">Dhruv Dobariya &mdash; Independent Research GT, 2026</div>
+  </div>
+</div>
+</section>
+
+<section id="references">
+<div class="container scroll-reveal">
+  <div class="section-label">07 &mdash; References</div>
+  <h2>Works Cited</h2>
+  <div class="divider"></div>
+  <ul class="ref-list">
+    <li>Alam, R., &amp; Rai, T. S. (2025). Knowledge of politician stock trading reduces congressional legitimacy and compliance with the law. <em>Proceedings of the National Academy of Sciences</em>, 122(21), e2501822122. <a href="https://doi.org/10.1073/pnas.2501822122">doi.org/10.1073/pnas.2501822122</a></li>
+    <li>Anderson, J. P. (2018). Insider trading and the myth of market confidence. <em>Washington University Journal of Law &amp; Policy</em>, 56(1).</li>
+    <li>Bainbridge, S. M. (2013). Insider trading inside the Beltway. <em>UCLA School of Law, Law &amp; Economics Research Paper</em> No. 13-06.</li>
+    <li>Belmont et al. (2022). [Post-STOCK Act comprehensive study]. <em>Journal of Public Economics</em>, Vol. 207, Article 104602.</li>
+    <li>Campaign Legal Center. (2024). Part 2 &ndash; The STOCK Act: The failed effort to stop insider trading in Congress.</li>
+    <li>Congressional Research Service. (2024). Proposals to limit Member of Congress financial activities: Analysis of introduced legislation in the 119th Congress. R48641.</li>
+    <li>Eggers, A., &amp; Hainmueller, J. (2014). [Congressional political investment study]. <em>Quarterly Journal of Political Science</em>, 9, 169&ndash;202.</li>
+    <li>H.R.1138. (2023). Prohibit Insider Trading Act. 118th Congress.</li>
+    <li>Jerke, B. W. (2010). Cashing in on Capitol Hill: Insider trading and the use of political intelligence for profit. <em>University of Pennsylvania Law Review</em>, 158(5), 1451&ndash;1521.</li>
+    <li>Joo, T. W. (2007). Legislation and legitimation: Congress and insider trading in the 1980s. <em>Indiana Law Journal</em>, 82(3).</li>
+    <li>Kauffman, K. (2022). Congress and insider trading: Breaking the law and making the law. <em>Journal of Accounting and Finance</em>, 22(3). <a href="https://doi.org/10.33423/jaf.v22i3.5304">doi.org/10.33423/jaf.v22i3.5304</a></li>
+    <li>Kauffman, K. (2025, November 25). Personal communication [Personal interview].</li>
+    <li>Kempf, E. et al. (2018). [Senate committee trading and 60 Minutes study]. <em>SSRN Working Paper</em> 2905309.</li>
+    <li>Kornberg. (2025). [Cited in reform proposals].</li>
+    <li>Krueger, A. (2022). The STOCK Act ten years later: The need for a new congressional insider trading regulatory scheme. <em>Emory Corporate Governance and Accountability Review</em>, 9(2), 115&ndash;149.</li>
+    <li>Macey, J. R. (1991). <em>Insider trading: Economics, politics, and policy</em>. American Enterprise Institute Press.</li>
+    <li>MarketBeat. (2025, March 2). Insider trading &amp; Congress: How politicians get rich from the stock market [Video]. YouTube.</li>
+    <li>Mesiya, S. (2021). Failures of the STOCK Act and the future of congressional insider trader reform. <em>American Criminal Law Review</em>, 58, 92&ndash;100.</li>
+    <li>Payne, K. L. (2025). A legislative shift in ethics reform: Congressional stock trading ban challenges transparency-based remedies. <em>Harvard Journal on Legislation</em>.</li>
+    <li>Raines, J. P., &amp; Leathers, R. (2015). Congressional stock trading and the efficient market hypothesis. <em>Journal of Financial Regulation and Compliance</em>, 23(4), 365&ndash;381.</li>
+    <li>S.2038 &ndash; 112th Congress (2011&ndash;2012): STOCK Act. (2012, April 4). congress.gov.</li>
+    <li>Verret, W. J. (2015). Applying insider trading law to congressmen, government officials, and the political intelligence industry. SSRN.</li>
+    <li>Yadav, Y. (2018). Insider information and the limits of insider trading. <em>Washington University Journal of Law &amp; Policy</em>, 56, 135.</li>
+    <li>Ziobrowski, A. J. et al. (2004). Abnormal returns from the common stock investments of the U.S. Senate. <em>Journal of Financial and Quantitative Analysis</em>, 39(4).</li>
+    <li>Ziobrowski, A. J. et al. (2011). Abnormal returns from the common stock investments of members of the U.S. House of Representatives. <em>Business and Politics</em>, 13(1).</li>
+  </ul>
+</div>
+</section>
+
+<footer>
+  <p>Dhruv Dobariya &bull; River Hill High School &bull; Independent Research GT &bull; April 2026</p>
+  <p style="margin-top:6px;">Advisor: Prof. Kent Kauffman &bull; Ms. Janine Sharbaugh</p>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.scroll-reveal').forEach(el => observer.observe(el));
+
+Chart.defaults.color = '#6B7A89';
+Chart.defaults.borderColor = 'rgba(255,255,255,0.06)';
+
+new Chart(document.getElementById('chart1'), {
+  type: 'bar',
+  data: {
+    labels: ['Pre-Act Senate', 'Pre-Act House', 'Pre-60 Minutes', 'Post-60 Minutes', 'Post-STOCK Act'],
+    datasets: [{ label: 'Monthly Abnormal Return (bps)', data: [85, 55, 45, 0, -7],
+      backgroundColor: ['#C9A84C','#C9A84C','#9B7D35','rgba(150,150,150,0.4)','rgba(200,80,80,0.5)'],
+      borderWidth: 0, borderRadius: 2 }]
+  },
+  options: { responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => ctx.raw + ' bps/month' } } },
+    scales: { x: { grid: { color: 'rgba(255,255,255,0.04)' } }, y: { grid: { color: 'rgba(255,255,255,0.05)' }, ticks: { callback: v => v + ' bps' } } } }
+});
+
+new Chart(document.getElementById('chart2'), {
+  type: 'bar',
+  data: {
+    labels: ['Congress (Senate, pre-Act)', 'Congress (House, pre-Act)', 'Corporate Insiders', 'Market Benchmark', 'Congress (Post-Act)', 'Average Household'],
+    datasets: [{ label: 'Annualized Return vs. Benchmark (%)', data: [10.2, 6.6, 6.0, 0.0, -0.8, -1.4],
+      backgroundColor: ['#C9A84C','#9B7D35','rgba(200,160,60,0.5)','rgba(150,150,150,0.4)','rgba(200,80,80,0.4)','rgba(200,80,80,0.3)'],
+      borderWidth: 0, borderRadius: 2 }]
+  },
+  options: { indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => ctx.raw + '%' } } },
+    scales: { x: { grid: { color: 'rgba(255,255,255,0.05)' }, ticks: { callback: v => v + '%' } }, y: { grid: { display: false } } } }
+});
+
+const labels3 = ['-12mo','-10mo','-8mo','-6mo','-4mo','-2mo','0','+2mo','+4mo','+6mo','+8mo','+10mo','+12mo'];
+new Chart(document.getElementById('chart3'), {
+  type: 'line',
+  data: {
+    labels: labels3,
+    datasets: [
+      { label: 'Buy portfolio CAR (12mo post-purchase)', data: [null,null,null,null,null,null,0,3.0,7.5,13.0,18.5,23.5,28.6],
+        borderColor: '#C9A84C', backgroundColor: 'rgba(201,168,76,0.08)', borderWidth: 2, pointRadius: 0, fill: true, tension: 0.4, spanGaps: false },
+      { label: 'Sell portfolio CAR (12mo pre-sale)', data: [0,2.2,4.8,8.5,13.2,18.5,25.1,25.1,25.1,25.1,25.1,25.1,25.1],
+        borderColor: '#9B7D35', backgroundColor: 'rgba(155,125,53,0.08)', borderWidth: 2, pointRadius: 0, fill: true, tension: 0.4, borderDash: [5,3] }
+    ]
+  },
+  options: { responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: true, labels: { color: '#9BA8B5', font: { size: 11 }, boxWidth: 12, padding: 16 } } },
+    scales: { x: { grid: { color: 'rgba(255,255,255,0.04)' } }, y: { grid: { color: 'rgba(255,255,255,0.05)' }, ticks: { callback: v => '+' + v + '%' }, min: 0, max: 32 } } }
+});
+
+new Chart(document.getElementById('chart4'), {
+  type: 'bar',
+  data: {
+    labels: ['Pre-60 Minutes', 'Post-60 Minutes'],
+    datasets: [{ label: 'Sell Portfolio Abnormal Return (Annualized %)', data: [5.4, -5.3],
+      backgroundColor: ['#C9A84C','rgba(200,80,80,0.6)'], borderWidth: 0, borderRadius: 2 }]
+  },
+  options: { responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => ctx.raw + '%' } } },
+    scales: { x: { grid: { display: false } }, y: { grid: { color: 'rgba(255,255,255,0.05)' }, ticks: { callback: v => v + '%' } } } }
+});
+</script>
+</body>
+</html>
